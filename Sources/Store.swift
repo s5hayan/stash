@@ -59,7 +59,7 @@ final class ClipStore: ObservableObject {
     private let maxBytesPerText = 1_000_000
     private let thumbCache = NSCache<NSString, NSImage>()
 
-    init() {
+    convenience init() {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         let dir = support.appendingPathComponent("Stash", isDirectory: true)
         // Carry over history from before the app was renamed to Stash.
@@ -67,6 +67,12 @@ final class ClipStore: ObservableObject {
         if !FileManager.default.fileExists(atPath: dir.path), FileManager.default.fileExists(atPath: legacy.path) {
             try? FileManager.default.moveItem(at: legacy, to: dir)
         }
+        self.init(directory: dir)
+    }
+
+    /// Loads (or creates) a stash in any folder. The app uses Application Support;
+    /// the screenshot script uses a throwaway folder of sample items.
+    init(directory dir: URL) {
         imagesDir = dir.appendingPathComponent("images", isDirectory: true)
         try? FileManager.default.createDirectory(at: imagesDir, withIntermediateDirectories: true)
         fileURL = dir.appendingPathComponent("history.json")

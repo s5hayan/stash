@@ -8,6 +8,13 @@ Press ⌥ Space to see everything you've copied. Nothing leaves your Mac, and ol
 <p align="center"><a href="https://github.com/s5hayan/stash/releases/latest"><b>⬇ Download Stash for Mac</b></a><br>
 <sub>Free · about 1 MB · macOS 14 Sonoma or later · Apple Silicon and Intel</sub></p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
+    <img src="docs/screenshot-light.png" width="720" alt="Stash showing starred links, today's code snippet, a color and a screenshot, with countdown rings beside each item">
+  </picture>
+</p>
+
 ---
 
 ## How to install
@@ -47,7 +54,23 @@ Press **⌥ Option + Space** from anywhere, or click the menu-bar icon.
 
 Hold **⌘** while Stash is open to see every shortcut. Right-click the menu-bar icon for settings, such as the accent color or clearing your history.
 
-Each item has a small ring that empties as its 30 days run out. Starred items have a full gold ring.
+### Tags
+
+Stash recognises what you copied and gives it a colored tag, so you can spot it at a glance:
+
+<p><img src="docs/tags.png" width="435" alt="Link, Code, Color, Image and Text tags"></p>
+
+| Tag | What it is |
+|---|---|
+| **Link** | A web address. Press **⌘ O** to open it in your browser. |
+| **Code** | A code snippet or Terminal command, shown in a code font. |
+| **Color** | A hex color like `#E0A030`, shown as a color swatch. |
+| **Image** | A screenshot or copied picture, shown as a preview. |
+| **Text** | Everything else. |
+
+### Countdown rings
+
+Each item has a small ring that empties as its 30 days run out, and turns red in the last few days. Starred items have a full gold ring, because they're never deleted.
 
 ## Your privacy
 
@@ -127,6 +150,7 @@ The code is plain Swift, AppKit and SwiftUI, with no dependencies:
 | `Sources/ClipboardWatcher.swift` | Watching the clipboard |
 | `Sources/HotKey.swift` | The global shortcut |
 | `scripts/make-icon.swift` | Draws the app icon |
+| `scripts/screenshots.sh` | Renders the README screenshots from sample items |
 
 ### Releasing
 
