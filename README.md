@@ -20,14 +20,42 @@
 
 ## Install
 
-1. Download `Stash-x.y.z.dmg` from the [latest release](../../releases/latest).
-2. Open it and drag **Stash** into **Applications**.
-3. Open Stash. macOS will warn you that it can't check the app, because Stash isn't notarized by Apple yet. To open it anyway:
-   - Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to Stash.
-   - Or, in Terminal: `xattr -dr com.apple.quarantine /Applications/Stash.app`
-4. The first time you press ↵ to paste, macOS asks for **Accessibility** permission. Stash needs it to paste into the app you were using. Without it, ↵ copies the item and you press ⌘V yourself.
+You need a Mac with macOS 14 (Sonoma) or later. Apple Silicon and Intel Macs both work.
 
-Stash needs macOS 14 Sonoma or later, and runs on both Apple Silicon and Intel Macs.
+### Option 1: Download the app (easiest)
+
+1. Go to the [latest release](https://github.com/s5hayan/stash/releases/latest).
+2. Under **Assets**, click **Stash-x.y.z.dmg** to download it.
+3. Open the downloaded file and drag **Stash** onto the **Applications** folder.
+4. Open **Applications** and double-click **Stash**.
+5. macOS will say it can't check the app, because Stash isn't approved by Apple yet. Click **Done**, then:
+   - Open **System Settings → Privacy & Security**.
+   - Scroll down and click **Open Anyway** next to Stash, then confirm.
+6. The Stash icon (three stacked cards) appears in your menu bar. Press **⌥ Option + Space** to open it.
+7. The first time you press **↵ Return** to paste, macOS asks for **Accessibility** access. Turn Stash on in that list, so it can paste for you. Without it, Stash copies the item and you press ⌘V yourself.
+
+To start Stash every time you log in, right-click the menu-bar icon and choose **Launch at Login**.
+
+### Option 2: Build it yourself from the code
+
+1. Open **Terminal** (press ⌘ Space, type `Terminal`, press Return).
+2. Install Apple's free developer tools, if you don't have them yet:
+   ```bash
+   xcode-select --install
+   ```
+   A window pops up. Click **Install** and wait for it to finish.
+3. Download the code:
+   ```bash
+   git clone https://github.com/s5hayan/stash.git
+   ```
+4. Build and install it:
+   ```bash
+   cd stash && ./build.sh --install
+   ```
+   This builds Stash, puts it in your `Applications` folder (`~/Applications`), and opens it. There's no "can't check the app" warning, because you built it yourself.
+5. Do steps 6 and 7 from Option 1.
+
+To update later, run `cd stash && git pull && ./build.sh --install`.
 
 ## Shortcuts
 
@@ -53,9 +81,7 @@ Right-click the menu-bar icon (or click ⚙ in the panel) for starred items, acc
 - It skips anything a password manager marks as secret (1Password, Bitwarden and others that use the standard [nspasteboard.org](http://nspasteboard.org) markers).
 - Unstarred items are deleted after 30 days, with up to 5000 items and 300 images kept.
 
-## Build from source
-
-You need the Xcode Command Line Tools (`xcode-select --install`).
+## For developers
 
 ```bash
 ./build.sh --install     # build, copy to ~/Applications, and launch
