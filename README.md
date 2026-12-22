@@ -83,6 +83,10 @@ The code is plain Swift, AppKit and SwiftUI, with no dependencies:
 
 GitHub Actions then builds Stash and attaches the DMG, ZIP and checksums to a new release.
 
+You can also start a release by hand from **Actions → Release → Run workflow**. Pick the tag and which kind of GitHub Mac to build on. Untick **Publish** to only test the build; the files are then kept on the run's page instead of being added to a release. If a run sits in "Queued" and fails with *"not acquired by Runner"*, GitHub had no free Mac of that kind. Run it again and pick a different one.
+
+If GitHub's Macs are all busy, you can also publish from your own Mac: `./build.sh && scripts/package.sh`, then `gh release create v1.1.0 dist/Stash-* --title "Stash v1.1.0" --generate-notes`.
+
 To get rid of the "can't check the app" warning, the app needs an Apple Developer ID ($99/year). Build with `SIGN_IDENTITY="Developer ID Application: …"`, then package with `NOTARY_PROFILE=<profile>` to notarize.
 
 ## Uninstall

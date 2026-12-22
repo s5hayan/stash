@@ -1,26 +1,72 @@
-# Push a tag like v1.0.0 to build Stash and attach the DMG and ZIP to a GitHub release.
+# Builds Stash and attaches the DMG, ZIP and checksums to a GitHub release.
+#
+# Two ways to start it:
+#   - Push a tag like v1.1.0 (VERSION must say 1.1.0).
+#   - Actions tab → Release → "Run workflow": pick a tag and which kind of GitHub Mac to use.
+#     Running it again for a tag that already has a release replaces that release's files.
+#
+# If a run sits in "Queued" and fails with "not acquired by Runner", GitHub had no free Mac
+# of that kind. Use "Run workflow" and pick a different runner.
 name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to release (for example v1.0.0)"
+        required: true
+      runner:
+        description: "GitHub Mac to build on"
+        type: choice
+        default: macos-15-intel
+        options:
+          - macos-15-intel
+          - macos-15
+          - macos-14
+      publish:
+        description: "Publish to the release (untick to only test the build)"
+        type: boolean
+        default: true
 permissions:
   contents: write
+concurrency:
+  group: release-${{ github.event.inputs.tag || github.ref_name }}
 jobs:
   release:
-    runs-on: macos-15
+    # Intel runners are a separate, usually less busy pool. The app is built for both chips either way.
+    runs-on: ${{ github.event.inputs.runner || 'macos-15-intel' }}
+    timeout-minutes: 30
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
           fetch-depth: 0
       - name: Check VERSION matches tag
-        run: test "v$(cat VERSION)" = "${GITHUB_REF_NAME}"
+        run: |
+          if [ "v$(cat VERSION)" != "$TAG" ]; then
+            echo "::error::VERSION says $(cat VERSION) but the tag is $TAG"
+            exit 1
+          fi
       - name: Build
         run: ./build.sh
       - name: Package
         run: scripts/package.sh
+      - name: Keep files on this run's page
+        uses: actions/upload-artifact@v4
+        with:
+          name: Stash-${{ env.TAG }}
+          path: dist/
       - name: Publish release
+        if: github.event_name == 'push' || inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dist/Stash-*.dmg dist/Stash-*.zip dist/SHA256SUMS.txt \
-            --title "Stash $GITHUB_REF_NAME" --generate-notes
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/Stash-*.dmg dist/Stash-*.zip dist/SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" dist/Stash-*.dmg dist/Stash-*.zip dist/SHA256SUMS.txt \
+              --title "Stash $TAG" --generate-notes
+          fi
