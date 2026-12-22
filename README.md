@@ -2,62 +2,99 @@
 
 <h1 align="center">Stash</h1>
 
-<p align="center">A light clipboard history for your Mac menu bar.<br>Everything stays on your Mac, and it cleans up after itself after 30 days.</p>
+<p align="center"><b>A small, light clipboard history for your Mac.</b><br>
+Press ⌥ Space to see everything you've copied. Nothing leaves your Mac, and old items clear themselves after 30 days.</p>
+
+<p align="center"><a href="https://github.com/s5hayan/stash/releases/latest"><b>⬇ Download Stash for Mac</b></a><br>
+<sub>Free · about 1 MB · macOS 14 Sonoma or later · Apple Silicon and Intel</sub></p>
 
 ---
 
-## Features
+## How to install
 
-- **⌥Space**, or a click on the menu-bar icon, drops your stash down from the menu bar.
-- **Text and images:** screenshots and copied pictures are saved with thumbnails.
-- **Starred items:** press ⌘S on an item to keep it for good. This is handy for links you use all the time. Starred items are also in the right-click menu on the icon.
-- **Time groups:** items are grouped under Today, Yesterday, This week and Earlier.
-- **Countdown rings:** each item shows how much of its 30 days is left. Starred items get a full gold ring.
-- **Type tags:** links, images, code, colors and text each get their own color.
-- **Shortcuts:** hold ⌘ to see them.
-- **Accent color:** pick one from the right-click menu.
-- **Light:** about 10 MB of memory, no measurable CPU when idle, and about 1 MB to download.
+**1. Download.** Click [Download Stash for Mac](https://github.com/s5hayan/stash/releases/latest). On that page, click **Stash-1.0.0.dmg** (the version number may be higher).
 
-## Install
+**2. Drag it into Applications.** Open the file you downloaded. A window appears. Drag the **Stash** icon onto the **Applications** folder next to it.
 
-You need a Mac with macOS 14 (Sonoma) or later. Apple Silicon and Intel Macs both work.
+**3. Open it.** Open your Applications folder and double-click **Stash**.
 
-### Option 1: Download the app (easiest)
+The first time, your Mac shows a message saying it couldn't check Stash. That's expected. It happens because Stash is a free app that hasn't been through Apple's paid approval. To open it anyway:
 
-1. Go to the [latest release](https://github.com/s5hayan/stash/releases/latest).
-2. Under **Assets**, click **Stash-x.y.z.dmg** to download it.
-3. Open the downloaded file and drag **Stash** onto the **Applications** folder.
-4. Open **Applications** and double-click **Stash**.
-5. macOS will say it can't check the app, because Stash isn't approved by Apple yet. Click **Done**, then:
-   - Open **System Settings → Privacy & Security**.
-   - Scroll down and click **Open Anyway** next to Stash, then confirm.
-6. The Stash icon (three stacked cards) appears in your menu bar. Press **⌥ Option + Space** to open it.
-7. The first time you press **↵ Return** to paste, macOS asks for **Accessibility** access. Turn Stash on in that list, so it can paste for you. Without it, Stash copies the item and you press ⌘V yourself.
+1. Click **Done** on the message.
+2. Open **System Settings** (the gear icon in your Dock, or  menu → System Settings).
+3. Click **Privacy & Security** in the sidebar, then scroll to the bottom.
+4. Next to *"Stash" was blocked*, click **Open Anyway**, then enter your password.
 
-To start Stash every time you log in, right-click the menu-bar icon and choose **Launch at Login**.
+You only do this once.
 
-### Option 2: Build it yourself from the code
+**4. You're done.** A small icon of three stacked cards appears at the top right of your screen, in the menu bar. Copy something, then press **⌥ Option + Space** to see it.
 
-1. Open **Terminal** (press ⌘ Space, type `Terminal`, press Return).
-2. Install Apple's free developer tools, if you don't have them yet:
-   ```bash
-   xcode-select --install
-   ```
-   A window pops up. Click **Install** and wait for it to finish.
-3. Download the code:
-   ```bash
-   git clone https://github.com/s5hayan/stash.git
-   ```
-4. Build and install it:
-   ```bash
-   cd stash && ./build.sh --install
-   ```
-   This builds Stash, puts it in your `Applications` folder (`~/Applications`), and opens it. There's no "can't check the app" warning, because you built it yourself.
-5. Do steps 6 and 7 from Option 1.
+> **The first time you paste,** your Mac asks to let Stash control your computer (this is called *Accessibility*). Click **Open System Settings** and switch Stash on. Stash needs this to paste into the app you're using. If you'd rather not allow it, Stash still copies the item, and you press **⌘ V** yourself.
 
-To update later, run `cd stash && git pull && ./build.sh --install`.
+**Optional:** to have Stash start every time you turn on your Mac, right-click the menu-bar icon and choose **Launch at Login**.
 
-## Shortcuts
+---
+
+## How to use it
+
+Press **⌥ Option + Space** from anywhere, or click the menu-bar icon.
+
+- **Find something:** start typing to search.
+- **Paste it:** use the arrow keys to pick an item, then press **Return**.
+- **Keep it for good:** press **⌘ S** to star an item. Starred items stay at the top and are never deleted, which is handy for links you use all the time.
+- **See only starred items:** press **Tab**.
+- **Close:** press **Esc**.
+
+Hold **⌘** while Stash is open to see every shortcut. Right-click the menu-bar icon for settings, such as the accent color or clearing your history.
+
+Each item has a small ring that empties as its 30 days run out. Starred items have a full gold ring.
+
+## Your privacy
+
+- Everything you copy stays on your Mac. Stash never connects to the internet.
+- Items you copy from password managers (like 1Password or Bitwarden) are never saved.
+- Anything you haven't starred is deleted after 30 days.
+
+## Questions
+
+**Why does my Mac warn me when I first open it?**
+Apple charges developers $99 a year to approve apps. Stash is free and hasn't been through that yet, so your Mac asks you to confirm once. The code is public on this page, so anyone can check what it does.
+
+**Is it heavy on my Mac?**
+No. It uses about 10 MB of memory, less than a single browser tab, and almost no battery.
+
+**I have macOS Tahoe. Do I need this?**
+Tahoe has a clipboard history built into Spotlight. Stash adds starred items, images, a 30-day clean-up, and works on older versions of macOS too.
+
+**How do I remove it?**
+Right-click the menu-bar icon and choose **Show Data Folder in Finder**, then delete that **Stash** folder. Then choose **Quit Stash** and drag the app from Applications to the Trash.
+
+---
+
+## For developers
+
+<details>
+<summary>Build from source, project layout and releasing</summary>
+
+### Build from source
+
+You need the Xcode Command Line Tools (`xcode-select --install`).
+
+```bash
+git clone https://github.com/s5hayan/stash.git
+cd stash
+./build.sh --install     # build, copy to ~/Applications, and launch
+```
+
+Other commands:
+
+```bash
+./build.sh               # build only, into build/Stash.app
+scripts/package.sh       # make dist/Stash-<version>.dmg and .zip
+git pull && ./build.sh --install   # update to the latest code
+```
+
+### Shortcuts
 
 | Keys | Action |
 |---|---|
@@ -72,22 +109,11 @@ To update later, run `cd stash && git pull && ./build.sh --install`.
 | ⌘⌫ | Delete the selected item |
 | esc | Close |
 
-Right-click the menu-bar icon (or click ⚙ in the panel) for starred items, accent color, Launch at Login, Clear History and Quit.
+### How it works
 
-## Privacy
-
-- Your history lives only in `~/Library/Application Support/Stash/` (`history.json` plus an `images/` folder), and only your user account can read it.
-- Stash makes no network connections.
-- It skips anything a password manager marks as secret (1Password, Bitwarden and others that use the standard [nspasteboard.org](http://nspasteboard.org) markers).
-- Unstarred items are deleted after 30 days, with up to 5000 items and 300 images kept.
-
-## For developers
-
-```bash
-./build.sh --install     # build, copy to ~/Applications, and launch
-./build.sh               # build only, into build/Stash.app
-scripts/package.sh       # make dist/Stash-<version>.dmg and .zip
-```
+- History is stored in `~/Library/Application Support/Stash/` (`history.json` plus an `images/` folder), readable only by your user account.
+- Items marked with the [nspasteboard.org](http://nspasteboard.org) concealed or transient types are skipped.
+- Up to 5000 items and 300 images are kept. Unstarred items are deleted after 30 days.
 
 The code is plain Swift, AppKit and SwiftUI, with no dependencies:
 
@@ -102,23 +128,21 @@ The code is plain Swift, AppKit and SwiftUI, with no dependencies:
 | `Sources/HotKey.swift` | The global shortcut |
 | `scripts/make-icon.swift` | Draws the app icon |
 
-## Releasing
+### Releasing
 
 1. Update `VERSION` (for example `1.1.0`) and commit.
 2. Tag and push: `git tag v1.1.0 && git push origin v1.1.0`
 
 GitHub Actions then builds Stash and attaches the DMG, ZIP and checksums to a new release.
 
-You can also start a release by hand from **Actions → Release → Run workflow**. Pick the tag and which kind of GitHub Mac to build on. Untick **Publish** to only test the build; the files are then kept on the run's page instead of being added to a release. If a run sits in "Queued" and fails with *"not acquired by Runner"*, GitHub had no free Mac of that kind. Run it again and pick a different one.
+You can also start a release by hand from **Actions → Release → Run workflow**. Pick the tag and which kind of GitHub Mac to build on. Untick **Publish** to only test the build; the files are then kept on the run's page. If a run sits in "Queued" and fails with *"not acquired by Runner"*, GitHub had no free Mac of that kind, so run it again with a different one.
 
-If GitHub's Macs are all busy, you can also publish from your own Mac: `./build.sh && scripts/package.sh`, then `gh release create v1.1.0 dist/Stash-* --title "Stash v1.1.0" --generate-notes`.
+If GitHub's Macs are all busy, publish from your own Mac: `./build.sh && scripts/package.sh`, then `gh release create v1.1.0 dist/Stash-* --title "Stash v1.1.0" --generate-notes`.
 
-To get rid of the "can't check the app" warning, the app needs an Apple Developer ID ($99/year). Build with `SIGN_IDENTITY="Developer ID Application: …"`, then package with `NOTARY_PROFILE=<profile>` to notarize.
+To remove the first-launch warning, the app needs an Apple Developer ID ($99/year). Build with `SIGN_IDENTITY="Developer ID Application: …"`, then package with `NOTARY_PROFILE=<profile>` to notarize.
 
-## Uninstall
-
-Quit Stash from its menu, then delete `/Applications/Stash.app` and `~/Library/Application Support/Stash`.
+</details>
 
 ## License
 
-[MIT](LICENSE)
+Free and open source under the [MIT License](LICENSE).
